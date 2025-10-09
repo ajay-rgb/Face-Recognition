@@ -47,7 +47,7 @@ window.title("Face Recognizer")
 window.geometry("1280x720")
 dialog_title = "QUIT"
 dialog_text = "Are you sure want to close?"
-window.configure(background="#1c1c1c")  # Dark theme
+window.configure(background="white")  # Light theme
 
 
 # to destroy screen
@@ -93,24 +93,24 @@ def testVal(inStr, acttyp):
 logo = Image.open("UI_Image/0001.png")
 logo = logo.resize((50, 47), Image.LANCZOS)
 logo1 = ImageTk.PhotoImage(logo)
-titl = tk.Label(window, bg="#1c1c1c", relief=RIDGE, bd=10, font=("Verdana", 30, "bold"))
+titl = tk.Label(window, bg="white", relief=RIDGE, bd=10, font=("Helvetica", 30, "bold"))
 titl.pack(fill=X)
-l1 = tk.Label(window, image=logo1, bg="#1c1c1c",)
+l1 = tk.Label(window, image=logo1, bg="white",)
 l1.place(x=470, y=10)
 
 
 titl = tk.Label(
-    window, text="CLASS VISION", bg="#1c1c1c", fg="yellow", font=("Verdana", 27, "bold"),
+    window, text="CLASS VISION", bg="white", fg="black", font=("Helvetica", 27, "bold"),
 )
 titl.place(x=525, y=12)
 
 a = tk.Label(
     window,
     text="Welcome to CLASS VISION",
-    bg="#1c1c1c",  # Dark background for the main text
-    fg="yellow",  # Bright yellow text color
+    bg="white",  # Dark background for the main text
+    fg="black",  # Bright yellow text color
     bd=10,
-    font=("Verdana", 35, "bold"),
+    font=("Helvetica", 35, "bold"),
 )
 a.pack()
 
@@ -138,13 +138,13 @@ def TakeImageUI():
     ImageUI = Tk()
     ImageUI.title("Take Student Image..")
     ImageUI.geometry("780x480")
-    ImageUI.configure(background="#1c1c1c")  # Dark background for the image window
+    ImageUI.configure(background="white")
     ImageUI.resizable(0, 0)
-    titl = tk.Label(ImageUI, bg="#1c1c1c", relief=RIDGE, bd=10, font=("Verdana", 30, "bold"))
+    titl = tk.Label(ImageUI, bg="white", relief=RIDGE, bd=10, font=("Helvetica", 30, "bold"))
     titl.pack(fill=X)
     # image and title
     titl = tk.Label(
-        ImageUI, text="Register Your Face", bg="#1c1c1c", fg="green", font=("Verdana", 30, "bold"),
+        ImageUI, text="Register Your Face", bg="white", fg="black", font=("Helvetica", 30, "bold"),
     )
     titl.place(x=270, y=12)
 
@@ -152,10 +152,10 @@ def TakeImageUI():
     a = tk.Label(
         ImageUI,
         text="Enter the details",
-        bg="#1c1c1c",  # Dark background for the details label
-        fg="yellow",  # Bright yellow text color
+        bg="white",
+        fg="black",
         bd=10,
-        font=("Verdana", 24, "bold"),
+        font=("Helvetica", 24, "bold"),
     )
     a.place(x=280, y=75)
 
@@ -165,11 +165,11 @@ def TakeImageUI():
         text="Enrollment No",
         width=10,
         height=2,
-        bg="#1c1c1c",
-        fg="yellow",
+        bg="white",
+        fg="black",
         bd=5,
         relief=RIDGE,
-        font=("Verdana", 14),
+        font=("Helvetica", 14),
     )
     lbl1.place(x=120, y=130)
     txt1 = tk.Entry(
@@ -177,10 +177,10 @@ def TakeImageUI():
         width=17,
         bd=5,
         validate="key",
-        bg="#333333",  # Dark input background
-        fg="yellow",  # Bright text color for input
+        bg="white",
+        fg="black",
         relief=RIDGE,
-        font=("Verdana", 18, "bold"),
+        font=("Helvetica", 18, "bold"),
     )
     txt1.place(x=250, y=130)
     txt1["validatecommand"] = (txt1.register(testVal), "%P", "%d")
@@ -191,21 +191,21 @@ def TakeImageUI():
         text="Name",
         width=10,
         height=2,
-        bg="#1c1c1c",
-        fg="yellow",
+        bg="white",
+        fg="black",
         bd=5,
         relief=RIDGE,
-        font=("Verdana", 14),
+        font=("Helvetica", 14),
     )
     lbl2.place(x=120, y=200)
     txt2 = tk.Entry(
         ImageUI,
         width=17,
         bd=5,
-        bg="#333333",  # Dark input background
-        fg="yellow",  # Bright text color for input
+        bg="white",
+        fg="black",
         relief=RIDGE,
-        font=("Verdana", 18, "bold"),
+        font=("Helvetica", 18, "bold"),
     )
     txt2.place(x=250, y=200)
 
@@ -214,11 +214,11 @@ def TakeImageUI():
         text="Notification",
         width=10,
         height=2,
-        bg="#1c1c1c",
-        fg="yellow",
+        bg="white",
+        fg="black",
         bd=5,
         relief=RIDGE,
-        font=("Verdana", 14),
+        font=("Helvetica", 14),
     )
     lbl3.place(x=120, y=270)
 
@@ -228,10 +228,10 @@ def TakeImageUI():
         width=32,
         height=2,
         bd=5,
-        bg="#333333",  # Dark background for messages
-        fg="yellow",  # Bright text color for messages
+        bg="white",
+        fg="black",
         relief=RIDGE,
-        font=("Verdana", 14, "bold"),
+        font=("Helvetica", 14, "bold"),
     )
     message.place(x=250, y=270)
 
@@ -257,9 +257,9 @@ def TakeImageUI():
         text="Take Image",
         command=take_image,
         bd=10,
-        font=("Verdana", 18, "bold"),
-        bg="#333333",  # Dark background for the button
-        fg="yellow",  # Bright text color for the button
+        font=("Helvetica", 18, "bold"),
+        bg="white",
+        fg="black",
         height=2,
         width=12,
         relief=RIDGE,
@@ -281,9 +281,9 @@ def TakeImageUI():
         text="Train Image",
         command=train_image,
         bd=10,
-        font=("Verdana", 18, "bold"),
-        bg="#333333",  # Dark background for the button
-        fg="yellow",  # Bright text color for the button
+        font=("Helvetica", 18, "bold"),
+        bg="white",
+        fg="black",
         height=2,
         width=12,
         relief=RIDGE,
@@ -296,9 +296,9 @@ r = tk.Button(
     text="Register a new student",
     command=TakeImageUI,
     bd=10,
-    font=("Verdana", 16),
-    bg="black",
-    fg="yellow",
+    font=("Helvetica", 16),
+    bg="white",
+    fg="black",
     height=2,
     width=17,
 )
@@ -314,9 +314,9 @@ r = tk.Button(
     text="Take Attendance",
     command=automatic_attedance,
     bd=10,
-    font=("Verdana", 16),
-    bg="black",
-    fg="yellow",
+    font=("Helvetica", 16),
+    bg="white",
+    fg="black",
     height=2,
     width=17,
 )
@@ -332,9 +332,9 @@ r = tk.Button(
     text="View Attendance",
     command=view_attendance,
     bd=10,
-    font=("Verdana", 16),
-    bg="black",
-    fg="yellow",
+    font=("Helvetica", 16),
+    bg="white",
+    fg="black",
     height=2,
     width=17,
 )
@@ -344,9 +344,9 @@ r = tk.Button(
     text="EXIT",
     bd=10,
     command=quit,
-    font=("Verdana", 16),
-    bg="black",
-    fg="yellow",
+    font=("Helvetica", 16),
+    bg="white",
+    fg="black",
     height=2,
     width=17,
 )

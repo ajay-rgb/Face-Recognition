@@ -193,30 +193,30 @@ def subjectChoose(text_to_speech):
     subject.title("Subject...")
     subject.geometry("580x320")
     subject.resizable(0, 0)
-    subject.configure(background="black")
+    subject.configure(background="white")
     # subject_logo = Image.open("UI_Image/0004.png")
     # subject_logo = subject_logo.resize((50, 47), Image.ANTIALIAS)
     # subject_logo1 = ImageTk.PhotoImage(subject_logo)
-    titl = tk.Label(subject, bg="black", relief=RIDGE, bd=10, font=("arial", 30))
+    titl = tk.Label(subject, bg="white", relief=RIDGE, bd=10, font=("Helvetica", 30))
     titl.pack(fill=X)
     # l1 = tk.Label(subject, image=subject_logo1, bg="black",)
     # l1.place(x=100, y=10)
     titl = tk.Label(
         subject,
         text="Enter the Subject Name",
-        bg="black",
-        fg="green",
-        font=("arial", 25),
+        bg="white",
+        fg="black",
+        font=("Helvetica", 25),
     )
     titl.place(x=160, y=12)
     Notifica = tk.Label(
         subject,
         text="Attendance filled Successfully",
-        bg="yellow",
+        bg="white",
         fg="black",
         width=33,
         height=2,
-        font=("times", 15, "bold"),
+        font=("Helvetica", 15, "bold"),
     )
 
     def Attf():
@@ -234,9 +234,9 @@ def subjectChoose(text_to_speech):
         text="Check Sheets",
         command=Attf,
         bd=7,
-        font=("times new roman", 15),
-        bg="black",
-        fg="yellow",
+        font=("Helvetica", 15),
+        bg="white",
+        fg="black",
         height=2,
         width=10,
         relief=RIDGE,
@@ -248,11 +248,11 @@ def subjectChoose(text_to_speech):
         text="Enter Subject",
         width=10,
         height=2,
-        bg="black",
-        fg="yellow",
+        bg="white",
+        fg="black",
         bd=5,
         relief=RIDGE,
-        font=("times new roman", 15),
+        font=("Helvetica", 15),
     )
     sub.place(x=50, y=100)
 
@@ -260,10 +260,10 @@ def subjectChoose(text_to_speech):
         subject,
         width=15,
         bd=5,
-        bg="black",
-        fg="yellow",
+        bg="white",
+        fg="black",
         relief=RIDGE,
-        font=("times", 30, "bold"),
+        font=("Helvetica", 30, "bold"),
     )
     tx.place(x=190, y=100)
 
@@ -272,9 +272,9 @@ def subjectChoose(text_to_speech):
         text="Fill Attendance",
         command=FillAttendance,
         bd=7,
-        font=("times new roman", 15),
-        bg="black",
-        fg="yellow",
+        font=("Helvetica", 15),
+        bg="white",
+        fg="black",
         height=2,
         width=12,
         relief=RIDGE,
