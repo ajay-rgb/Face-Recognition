@@ -10,12 +10,23 @@ import datetime
 import time
 import tkinter.font as font
 import pyttsx3
+import sys
 
 # project module
 import show_attendance
 import takeImage
 import trainImage
 import automaticAttedance
+
+def resource_path(relative_path):
+    """ Get absolute path to resource, works for dev and for PyInstaller """
+    try:
+        # PyInstaller creates a temp folder and stores path in _MEIPASS
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
 
 # engine = pyttsx3.init()
 # engine.say("Welcome!")
@@ -29,15 +40,15 @@ def text_to_speech(user_text):
     engine.runAndWait()
 
 
-haarcasecade_path = "haarcascade_frontalface_default.xml"
-trainimagelabel_path = (
+haarcasecade_path = resource_path("haarcascade_frontalface_default.xml")
+trainimagelabel_path = resource_path(
     "./TrainingImageLabel/Trainner.yml"
 )
-trainimage_path = "/TrainingImage"
+trainimage_path = "TrainingImage" # Relative path
 if not os.path.exists(trainimage_path):
     os.makedirs(trainimage_path)
 
-studentdetail_path = (
+studentdetail_path = resource_path(
     "./StudentDetails/studentdetails.csv"
 )
 attendance_path = "Attendance"
@@ -60,7 +71,7 @@ def err_screen():
     global sc1
     sc1 = tk.Tk()
     sc1.geometry("400x110")
-    sc1.iconbitmap("AMS.ico")
+    sc1.iconbitmap(resource_path("AMS.ico"))
     sc1.title("Warning!!")
     sc1.configure(background="#1c1c1c")
     sc1.resizable(0, 0)
@@ -90,7 +101,7 @@ def testVal(inStr, acttyp):
     return True
 
 
-logo = Image.open("UI_Image/0001.png")
+logo = Image.open(resource_path("UI_Image/0001.png"))
 logo = logo.resize((50, 47), Image.LANCZOS)
 logo1 = ImageTk.PhotoImage(logo)
 titl = tk.Label(window, bg="white", relief=RIDGE, bd=10, font=("Helvetica", 30, "bold"))
@@ -115,19 +126,19 @@ a = tk.Label(
 a.pack()
 
 
-ri = Image.open("UI_Image/register.png")
+ri = Image.open(resource_path("UI_Image/register.png"))
 r = ImageTk.PhotoImage(ri)
 label1 = Label(window, image=r)
 label1.image = r
 label1.place(x=100, y=270)
 
-ai = Image.open("UI_Image/attendance.png")
+ai = Image.open(resource_path("UI_Image/attendance.png"))
 a = ImageTk.PhotoImage(ai)
 label2 = Label(window, image=a)
 label2.image = a
 label2.place(x=980, y=270)
 
-vi = Image.open("UI_Image/verifyy.png")
+vi = Image.open(resource_path("UI_Image/verifyy.png"))
 v = ImageTk.PhotoImage(vi)
 label3 = Label(window, image=v)
 label3.image = v
@@ -343,7 +354,7 @@ r = tk.Button(
     window,
     text="EXIT",
     bd=10,
-    command=quit,
+    command=window.destroy,
     font=("Helvetica", 16),
     bg="white",
     fg="black",
